@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: researchmind-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: SAVE_HISTORY
+        value: "0"

@@ -1,23 +1,10 @@
 FROM python:3.13-slim
-
-# Prevent Python from creating .pyc files
-# and make logs appear immediately
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
-# Application directory
+ENV SAVE_HISTORY=0 PORT=8501
 WORKDIR /app
-
-# Install Python dependencies first
 COPY requirements.txt .
-
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy application source
-COPY . .
-
-# Streamlit port
+RUN pip install --no-cache-dir -r requirements.txt && pip check && useradd -m research
+COPY app.py .
+USER research
 EXPOSE 8501
-
-# Start ResearchMind
-CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD python -c "import os,urllib.request as u; u.urlopen('http://127.0.0.1:' + os.environ['PORT'] + '/_stcore/health', timeout=3)"
+CMD ["sh","-c","exec streamlit run app.py --server.headless=true --theme.base=light --browser.gatherUsageStats=false --server.address=0.0.0.0 --server.port=$PORT"]
