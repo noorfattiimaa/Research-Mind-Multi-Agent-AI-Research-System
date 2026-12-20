@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+﻿from datetime import datetime, timezone
 from reportlab.lib import colors
 from reportlab.platypus import Table
 from contextlib import closing
@@ -291,8 +291,8 @@ def main():
     st.set_page_config(page_title="ResearchMind", page_icon=":material/auto_stories:", layout="wide")
     style()
     password = os.getenv("APP_PASSWORD")
-    if os.getenv("RENDER") and not password:
-        st.error("Set APP_PASSWORD in the Render environment before opening this workspace.")
+    if (os.getenv("VERCEL") or os.getenv("RENDER")) and not password:
+        st.error("Set APP_PASSWORD in the hosting environment before opening this workspace.")
         return
     if password and not st.session_state.get("authorized"):
         from hmac import compare_digest
